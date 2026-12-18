@@ -35,8 +35,13 @@ docker build -t flight-sniper .
 # --name gives the container a specific name (use ${PWD}/output for Windows)
 docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper
 
+# Override entrypoint with docker run
+docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output --entrypoint python flight-sniper cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --parse 
+
 # Or
 docker compose up -d
+# Override w/ docker compose
+docker compose run --rm --entrypoint python flight-sniper cli_runner.py --monthly --from DFWA --to MIAA --year 2026 --month 9 --parse
 ```
 
 ## Install Deps
