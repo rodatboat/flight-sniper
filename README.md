@@ -1,25 +1,61 @@
 # Flight Sniper
 
+Scrapes Google Flights search results. Google Flights search URLs are generated
+by the [go-flights](#go-flights-cli) CLI binary (vendored in [bin/go-flights](bin/go-flights)),
+then the resulting page is loaded and scraped with SeleniumBase.
+
+## Project Structure
+
+```
+flight_sniper/        # Application code (CLI, scraper, go-flights wrapper, parser)
+bin/                   # Vendored go-flights binary (Linux amd64), used to build search URLs
+vendor/seleniumbase/   # Vendored SeleniumBase library source, used only to build the Docker base image
+tests/                 # Tests for flight_sniper
+output/                # Scraped HTML output (organized by year/month/day)
+Dockerfile, docker-compose.yml, docker-entrypoint.sh
+```
+
+The vendored SeleniumBase source under `vendor/seleniumbase/` is kept separate from the
+`flight_sniper/` application code: the former is only used to build the SeleniumBase
+Docker base image, while the latter is the code that actually uses that image to scrape.
+
+## go-flights CLI
+
+`bin/go-flights` is a small CLI that builds a Google Flights search URL and prints it
+(it does not scrape anything itself). `flight_sniper/go_flights.py` shells out to it.
+
+```bash
+go-flights -from DFW -to MIA -date 2027-01-01 [flags]
+```
+
+Flags:
+- `-from` / `-to` - departure/arrival IATA code (required)
+- `-date` - departure date as YYYY-MM-DD (required)
+- `-return` - return date as YYYY-MM-DD; adds a return leg and implies round-trip
+- `-trip` - one-way or round-trip (default one-way, or round-trip when `-return` is set)
+- `-adults`, `-children`, `-infants-in-seat`, `-infants-on-lap` - passenger counts
+- `-class` - cabin class: economy, premium-economy, business, first
+- `-currency` - ISO 4217 currency code, e.g. USD
+- `-lang` - language tag, e.g. en, es
+- `-max-stops` - maximum number of stops
+- `-airlines` - comma-separated airline codes, e.g. AA,DL
+
 ## Usage
 
 ```bash
-# Daily one-way flights
-python cli_runner.py --daily --from DFW --to MIA --date 2026-09-03
+# One-way search
+python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
 
-# Monthly with surrounding airports
-python cli_runner.py --monthly --from DFWA --to MIAA --year 2026 --month 9
+# Round-trip search
+python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
-# Scrape and parse immediately
-python cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --parse
-
-# Round-trip (flag ready for future implementation)
-python cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --roundtrip
-
+# Scrape and parse immediately (parsing is currently a TODO stub, see flight_sniper/parser.py)
+python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --parse
 
 # Override entrypoint with docker run
-docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output --entrypoint python flight-sniper cli_runner.py --daily --from DFW --to MIA --date 2026-12-30 --parse 
-# Override w/ docker compose
-docker compose run --rm --entrypoint python flight-sniper cli_runner.py --monthly --from DFWA --to MIAA --year 2026 --month 9 --parse
+docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-12-30 --parse
+# Or w/ docker compose
+docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-12-30 --parse
 ```
 
 ## Build and Run
@@ -33,22 +69,17 @@ docker build -t flight-sniper .
 # --rm removes the container once it exits
 # -i keeps stdin open, -t allocates a pseudo-terminal
 # --name gives the container a specific name (use ${PWD}/output for Windows)
-docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper
-
-# Override entrypoint with docker run
-docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output --entrypoint python flight-sniper cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --parse 
+docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
 
 # Or
-docker compose up -d
-# Override w/ docker compose
-docker compose run --rm --entrypoint python flight-sniper cli_runner.py --monthly --from DFWA --to MIAA --year 2026 --month 9 --parse
+docker compose build
+docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
 ```
 
 ## Install Deps
 ```bash
 python -m venv .venv
-pip install --no-cache-dir -r requirements.txt
-python -m pip install -r ./requirements.txt
+pip install -r requirements.txt
 ```
 
 ## Stealthy Guides
@@ -63,37 +94,3 @@ Docker instructions: https://github.com/seleniumbase/SeleniumBase/blob/master/in
 CDP Mode: https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/ReadMe.md
 
 Stealthy Playwright Mode: https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/playwright/ReadMe.md
-
-
-
-## Skyscanner Links
-
-```bash
-# One-way
-# DFW -> WAS
-## Daily-view
-https://www.skyscanner.com/transport/flights/dfwa/wasa/260903/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673980,!95674227,!95673672,!95673391,!95673392,!95673906,!95673782,!95673705,!95673555,!104120241,!95674300,!95673753,!95674066,!95673412,!95673411,!95674097,!95673600,!95673788,!95673969,!95673821,!95673838,!128667334,!95673724,!95673750,!95565058,!95565057,!95673722,!95674009,!95673618,!95673938,!95673494,!95673694,!95673876&layover-duration=0-0&preferdirects=true
-## Month-view
-https://www.skyscanner.com/transport/flights/dfwa/wasa?adultsv2=1&cabinclass=economy&childrenv2=&inboundaltsenabled=false&iym=&outboundaltsenabled=false&oym=2609&preferdirects=true&rtn=0&selectedoday=01
-# WAS -> DFW
-https://www.skyscanner.com/transport/flights/wasa/dfwa/260903/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673980,!95673679,!95674227,!95673672,!95673391,!95673392,!95673906,!95673782,!95673621,!95673555,!104120241,!95674300,!95673753,!95673412,!95673411,!95673788,!95674077,!95674054,!95673821,!95673838,!128667334,!95673724,!95673750,!95565058,!95565057,!95673722,!95674009,!95673879,!95673618,!95673720,!95673938,!95673473,!95673694,!95673876,!95673870&layover-duration=0-0&preferdirects=true
-https://www.skyscanner.com/transport/flights/wasa/dfwa/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&oym=2609&selectedoday=01
-
-# DFW -> MIA
-https://www.skyscanner.com/transport/flights/dfwa/miaa/260903/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673663,!95673672,!95673391,!95673392,!95673782,!95673705,!95673555,!95673412,!95673411,!95673600,!95673724,!95673750,!95565059,!95674009,!128667200,!95673446,!95673938,!95673694,!95673876,!95673870,!95673665&layover-duration=0-0
-https://www.skyscanner.com/transport/flights/dfwa/miaa/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&oym=2609&selectedoday=01
-# MIA -> DFW
-https://www.skyscanner.com/transport/flights/miaa/dfwa/260903/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673663,!95673980,!95673672,!95673391,!95673392,!95673782,!95673705,!95673555,!95673412,!95673411,!95673600,!95673724,!95673750,!95565059,!95674009,!95673720,!95673938,!95673494,!95673694,!95673876,!95674105,!95673870,!95673665&layover-duration=0-0&preferdirects=true
-https://www.skyscanner.com/transport/flights/miaa/dfwa/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=0&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&oym=2609&selectedoday=01
-
-
-# Round-trip
-# DFW <-> WAS
-https://www.skyscanner.com/transport/flights/dfwa/wasa/260903/260908/?adultsv2=1&childrenv2=&cabinclass=economy&rtn=1&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673980,!95673672,!95673391,!95673392,!95673906,!95673782,!95673705,!95673555,!104120241,!95673412,!95673411,!95674097,!95673608,!95673788,!95673969,!95673651,!95673821,!95673838,!128667334,!95673724,!95673750,!95565058,!95565057,!95565059,!95673722,!95674009,!95673879,!95673618,!95673938,!95674062,!95673494,!95673876,!95673870&layover-duration=0-0
-## Month-view
-https://www.skyscanner.com/transport/flights/dfwa/wasa/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&oym=2609&iym=2609&selectedoday=01&selectediday=01
-# DFW <-> MIA
-https://www.skyscanner.com/transport/flights/dfwa/miaa/260903/260908/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&outboundaltsenabled=false&inboundaltsenabled=false&duration=360&layover-airports=!95673800,!95673643,!95673663,!95673672,!95673391,!95673392,!95673782,!95673705,!95673555,!95673412,!95673411,!95673600,!95673724,!95673750,!95565059,!95674009,!128667200,!95673446,!95673938,!95673694,!95673876,!95673870,!95673665&layover-duration=0-0&preferdirects=true
-https://www.skyscanner.com/transport/flights/dfwa/miaa/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&preferdirects=true&outboundaltsenabled=false&inboundaltsenabled=false&oym=2609&iym=2609&selectedoday=01&selectediday=01
-
-```

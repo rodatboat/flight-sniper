@@ -40,12 +40,11 @@ RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.d
 RUN rm /tmp/chrome.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 #=====================
-# Set up SeleniumBase
+# Set up SeleniumBase (vendored library used to build this base image)
 #=====================
-COPY sbase /SeleniumBase/sbase/
-COPY seleniumbase /SeleniumBase/seleniumbase/
-COPY examples /SeleniumBase/examples/
-COPY requirements.txt setup.py MANIFEST.in pytest.ini setup.cfg virtualenv_install.sh /SeleniumBase/
+COPY vendor/seleniumbase/sbase /SeleniumBase/sbase/
+COPY vendor/seleniumbase/seleniumbase /SeleniumBase/seleniumbase/
+COPY vendor/seleniumbase/requirements.txt vendor/seleniumbase/setup.py vendor/seleniumbase/MANIFEST.in vendor/seleniumbase/setup.cfg /SeleniumBase/
 WORKDIR /SeleniumBase
 
 #====================
@@ -71,10 +70,20 @@ RUN find . -name '*.pyc' -type f -delete && \
 ENV DISPLAY=":99"
 
 #==========================================
-# Copy application and entrypoint
+# Install the go-flights CLI (builds Google Flights search URLs)
 #==========================================
-COPY docker-entrypoint.sh /SeleniumBase/
-COPY flight_sniper.py html_parser.py util.py cli_runner.py /SeleniumBase/
-RUN chmod +x /SeleniumBase/docker-entrypoint.sh
-ENTRYPOINT ["/SeleniumBase/docker-entrypoint.sh"]
-CMD ["/bin/bash"]
+COPY bin/go-flights /usr/local/bin/go-flights
+RUN chmod +x /usr/local/bin/go-flights
+
+#==========================================
+# Copy the flight-sniper application and entrypoint
+#==========================================
+WORKDIR /app
+COPY flight_sniper/ /app/flight_sniper/
+COPY docker-entrypoint.sh /app/
+RUN /opt/venv/bin/pip install -r flight_sniper/requirements.txt && \
+    chmod +x /app/docker-entrypoint.sh
+
+ENV PYTHONPATH="/app"
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
+CMD ["python", "-m", "flight_sniper.cli", "--help"]

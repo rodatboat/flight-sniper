@@ -1,5 +1,7 @@
 version: '3.9'
 
+# This image is meant to be invoked per-command (see README), e.g.:
+#   docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
 services:
   flight-sniper:
     build: .
@@ -11,6 +13,4 @@ services:
       PYTHONUNBUFFERED: 1
       # Output directory for flight data (default: /output in container)
       FLIGHT_SNIPER_OUTPUT_DIR: /output
-      # Schedule interval in hours (default: 1 hour)
-      FLIGHT_SNIPER_SCHEDULE_HOURS: 1
     restart: unless-stopped
