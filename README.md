@@ -17,7 +17,7 @@ python cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --roundtrip
 
 
 # Override entrypoint with docker run
-docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output --entrypoint python flight-sniper cli_runner.py --daily --from DFW --to MIA --date 2026-09-03 --parse 
+docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output --entrypoint python flight-sniper cli_runner.py --daily --from DFW --to MIA --date 2026-12-30 --parse 
 # Override w/ docker compose
 docker compose run --rm --entrypoint python flight-sniper cli_runner.py --monthly --from DFWA --to MIAA --year 2026 --month 9 --parse
 ```
