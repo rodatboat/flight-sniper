@@ -40,6 +40,9 @@ Examples:
 
   # Scrape and parse immediately
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
+
+  # Only flights departing 6 AM - 8 PM, cheapest tab, sorted by price
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --depart-from 6 --depart-to 20 --mode cheapest --sort price
         """
     )
 
@@ -63,6 +66,14 @@ Examples:
     parser.add_argument('--lang', default='en', help='Language tag, e.g. en, es')
     parser.add_argument('--max-stops', type=int, default=3, help='Maximum number of stops')
     parser.add_argument('--airlines', help='Comma-separated airline codes, e.g. AA,DL')
+    parser.add_argument('--depart-from', type=int, help='Earliest departure hour, 0-23, e.g. 6 for 6 AM')
+    parser.add_argument('--depart-to', type=int, help='Latest departure hour, 1-24, e.g. 20 for 8 PM')
+    parser.add_argument('--arrive-from', type=int, help='Earliest arrival hour, 0-23, e.g. 8 for 8 AM')
+    parser.add_argument('--arrive-to', type=int, help='Latest arrival hour, 1-24, e.g. 22 for 10 PM')
+    parser.add_argument('--mode', choices=['best', 'cheapest'],
+                       help='Result tab: best or cheapest (default: Google\'s default tab)')
+    parser.add_argument('--sort', choices=['top-flights', 'price', 'departure', 'arrival', 'duration', 'emissions'],
+                       help='Result order (default: Google\'s order)')
 
     parser.add_argument('--parse', action='store_true',
                        help='Parse and display results after scraping')
@@ -100,6 +111,12 @@ Examples:
             lang=args.lang,
             max_stops=args.max_stops,
             airlines=args.airlines,
+            depart_from=args.depart_from,
+            depart_to=args.depart_to,
+            arrive_from=args.arrive_from,
+            arrive_to=args.arrive_to,
+            mode=args.mode,
+            sort=args.sort,
         )
 
         if html_path:

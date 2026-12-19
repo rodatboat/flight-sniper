@@ -31,6 +31,12 @@ def build_flight_url(
     lang: str = "en",
     max_stops: int = 3,
     airlines: str | None = None,
+    depart_from: int | None = None,
+    depart_to: int | None = None,
+    arrive_from: int | None = None,
+    arrive_to: int | None = None,
+    mode: str | None = None,
+    sort: str | None = None,
 ) -> str:
     """Build a Google Flights search URL by invoking the go-flights binary.
 
@@ -49,6 +55,13 @@ def build_flight_url(
         lang: Language tag, e.g. en, es.
         max_stops: Maximum number of stops.
         airlines: Optional comma-separated airline codes, e.g. AA,DL.
+        depart_from: Optional earliest departure hour (0-23).
+        depart_to: Optional latest departure hour (1-24).
+        arrive_from: Optional earliest arrival hour (0-23).
+        arrive_to: Optional latest arrival hour (1-24).
+        mode: Optional result tab: "best" or "cheapest".
+        sort: Optional result order: top-flights, price, departure, arrival,
+            duration, or emissions.
 
     Returns:
         The Google Flights search URL printed by go-flights.
@@ -79,6 +92,18 @@ def build_flight_url(
         args += ["-trip", trip]
     if airlines:
         args += ["-airlines", airlines]
+    if depart_from is not None:
+        args += ["-depart-from", str(depart_from)]
+    if depart_to is not None:
+        args += ["-depart-to", str(depart_to)]
+    if arrive_from is not None:
+        args += ["-arrive-from", str(arrive_from)]
+    if arrive_to is not None:
+        args += ["-arrive-to", str(arrive_to)]
+    if mode:
+        args += ["-mode", mode]
+    if sort:
+        args += ["-sort", sort]
 
     logger.info(f"Running: {' '.join(args)}")
     result = subprocess.run(args, capture_output=True, text=True, check=True)

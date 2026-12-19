@@ -39,6 +39,10 @@ Flags:
 - `-lang` - language tag, e.g. en, es
 - `-max-stops` - maximum number of stops
 - `-airlines` - comma-separated airline codes, e.g. AA,DL
+- `-depart-from` / `-depart-to` - departure hour window, 0-23 / 1-24, e.g. 6 and 20
+- `-arrive-from` / `-arrive-to` - arrival hour window, 0-23 / 1-24, e.g. 8 and 22
+- `-mode` - result tab: best or cheapest
+- `-sort` - result order: top-flights, price, departure, arrival, duration, emissions
 
 ## Usage
 
@@ -55,7 +59,7 @@ python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
 # Run in the container (the image's entrypoint is the CLI, so pass only the flags)
 docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
 # Or w/ docker compose
-docker compose run --rm flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
+docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --parse --sort price
 ```
 
 ## Build and Run
