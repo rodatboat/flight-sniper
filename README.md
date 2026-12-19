@@ -44,18 +44,18 @@ Flags:
 
 ```bash
 # One-way search
-python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 
 # Round-trip search
-python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
 # Scrape and parse immediately (parsing is currently a TODO stub, see flight_sniper/parser.py)
-python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --parse
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
 
-# Override entrypoint with docker run
-docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-12-30 --parse
+# Run in the container (the image's entrypoint is the CLI, so pass only the flags)
+docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
 # Or w/ docker compose
-docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-12-30 --parse
+docker compose run --rm flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
 ```
 
 ## Build and Run
@@ -69,11 +69,11 @@ docker build -t flight-sniper .
 # --rm removes the container once it exits
 # -i keeps stdin open, -t allocates a pseudo-terminal
 # --name gives the container a specific name (use ${PWD}/output for Windows)
-docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
+docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-09-03
 
 # Or
 docker compose build
-docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
+docker compose run --rm flight-sniper --from DFW --to MIA --date 2026-09-03
 ```
 
 ## Install Deps

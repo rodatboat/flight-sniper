@@ -1,7 +1,7 @@
 version: '3.9'
 
 # This image is meant to be invoked per-command (see README), e.g.:
-#   docker compose run --rm flight-sniper python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
+#   docker compose run --rm flight-sniper --from DFW --to MIA --date 2026-09-03
 services:
   flight-sniper:
     build: .

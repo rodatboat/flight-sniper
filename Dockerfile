@@ -85,5 +85,5 @@ RUN /opt/venv/bin/pip install -r flight_sniper/requirements.txt && \
     chmod +x /app/docker-entrypoint.sh
 
 ENV PYTHONPATH="/app"
-ENTRYPOINT ["/app/docker-entrypoint.sh"]
-CMD ["python", "-m", "flight_sniper.cli", "--help"]
+ENTRYPOINT ["python", "-m", "flight_sniper"]
+CMD ["--help"]

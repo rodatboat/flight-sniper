@@ -33,13 +33,13 @@ def main():
         epilog="""
 Examples:
   # One-way search
-  python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 
   # Round-trip search
-  python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
   # Scrape and parse immediately
-  python -m flight_sniper.cli --from DFW --to MIA --date 2026-09-03 --parse
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
         """
     )
 
