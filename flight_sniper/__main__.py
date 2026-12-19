@@ -1,5 +1,6 @@
 """Flight Sniper CLI - Build a Google Flights search URL (via go-flights) and scrape it."""
 import sys
+import json
 import logging
 import argparse
 from pathlib import Path
@@ -15,15 +16,22 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def parse_and_display(html_path: str) -> None:
-    """Parse the scraped HTML file and log the results."""
+def parse_and_save(html_path: str) -> None:
+    """Parse the scraped HTML file and save the results as JSON next to it."""
     if not html_path or not Path(html_path).exists():
         logger.error(f"HTML file not found: {html_path}")
         return
 
     logger.info(f"Parsing HTML: {html_path}")
     results = FlightParser().parse_from_file(html_path)
-    logger.info(f"Parse results: {results}")
+    if not results:
+        logger.error("No flight results could be parsed")
+        return
+
+    json_path = Path(html_path).with_suffix(".json")
+    json_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    logger.info(f"Parsed {len(results['best_flights'])} best and {len(results['other_flights'])} other flights")
+    logger.info(f"✓ JSON saved: {json_path}")
 
 
 def main():
@@ -123,7 +131,7 @@ Examples:
             logger.info(f"✓ Successfully scraped: {html_path}")
 
             if args.parse:
-                parse_and_display(html_path)
+                parse_and_save(html_path)
         else:
             logger.error("Failed to scrape flights")
             return 1

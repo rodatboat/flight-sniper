@@ -53,7 +53,7 @@ python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 # Round-trip search
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
-# Scrape and parse immediately (parsing is currently a TODO stub, see flight_sniper/parser.py)
+# Scrape and parse immediately; --parse saves the results as JSON next to the HTML file
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
 
 # Run in the container (the image's entrypoint is the CLI, so pass only the flags)
