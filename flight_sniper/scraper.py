@@ -1,7 +1,5 @@
 """Flight Sniper - builds a Google Flights search URL via go-flights and scrapes it with SeleniumBase."""
-import os
 import logging
-from datetime import datetime
 
 from seleniumbase import sb_cdp
 
@@ -12,8 +10,6 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-OUTPUT_DIR = os.getenv('FLIGHT_SNIPER_OUTPUT_DIR', './output')
 
 
 DATE_GRID_LABEL = "Date grid"
@@ -66,46 +62,21 @@ def scrape_google_flights_page(url: str, click_date_grid: bool = False) -> tuple
         sb.quit()
 
 
-def _save(html: str, output_path: str) -> None:
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write(html)
-    logger.info(f"✓ Saved to {output_path} ({len(html)} bytes)")
-
-
-def grid_path_for(html_path: str) -> str:
-    """Path of the date grid HTML saved alongside a search HTML file."""
-    return os.path.splitext(html_path)[0] + "_date_grid.html"
-
-
 def scrape_flights(from_airport: str, to_airport: str, depart_date: str, date_grid: bool = False,
-                   **flight_kwargs) -> str:
+                   **flight_kwargs) -> tuple[str, str | None, str]:
     """Build a Google Flights search URL for the given route/date and scrape the resulting page.
 
     Args:
         from_airport: Departure airport IATA code, e.g. DFW.
         to_airport: Arrival airport IATA code, e.g. MIA.
         depart_date: Departure date as YYYY-MM-DD.
-        date_grid: Also click "Date grid" and save it next to the search HTML.
+        date_grid: Also click "Date grid" and return its HTML.
         **flight_kwargs: Additional keyword args forwarded to build_flight_url
             (return_date, trip, adults, children, cabin_class, etc).
 
     Returns:
-        Path to the saved HTML file.
+        (search page HTML, date grid HTML or None, the Google Flights search URL)
     """
     url = build_flight_url(from_airport, to_airport, depart_date, **flight_kwargs)
     html, grid_html = scrape_google_flights_page(url, click_date_grid=date_grid)
-
-    flight_date = datetime.strptime(depart_date, "%Y-%m-%d").date()
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_path = os.path.join(
-        OUTPUT_DIR,
-        str(flight_date.year),
-        f"{flight_date.month:02d}",
-        f"{flight_date.day:02d}",
-        f"{from_airport}_{to_airport}_{timestamp}.html",
-    )
-    _save(html, output_path)
-    if grid_html is not None:
-        _save(grid_html, grid_path_for(output_path))
-    return output_path
+    return html, grid_html, url

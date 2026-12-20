@@ -53,18 +53,17 @@ python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 # Round-trip search
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
-# Scrape and parse immediately; --parse saves the results as JSON next to the HTML file
-python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
+# Scrape, parse, and store the results in Postgres (DATABASE_URL must be set)
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 
-# Price grid: clicks "Date grid", saves <name>_date_grid.html, and adds the priced dates to the
-# JSON as "date_grid" (departure/return pairs for round trips, departure dates for one-way; implies --parse)
+# Price grid: clicks "Date grid" and stores the priced dates with the search
+# (departure/return pairs for round trips, departure dates for one-way)
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --date-grid
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08 --date-grid
 
 # Run in the container (the image's entrypoint is the CLI, so pass only the flags)
-docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
 # Or w/ docker compose
-docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --parse 
+docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0
 
 # Extract with price grid for one day
 docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --date-grid
@@ -72,6 +71,8 @@ docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01
 # Extract with price grid for both ways
 docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --return 2027-01-27 --date-grid
 ```
+
+Every run scrapes in memory, parses the results, and saves them to Postgres via `DATABASE_URL` using `flight_sniper/schema.sql` (applied on each save, idempotent). No HTML or JSON files are written. `price_history` is upserted per route and date pair.
 
 ## Build and Run
 ```bash
@@ -84,7 +85,7 @@ docker build -t flight-sniper .
 # --rm removes the container once it exits
 # -i keeps stdin open, -t allocates a pseudo-terminal
 # --name gives the container a specific name (use ${PWD}/output for Windows)
-docker run --rm -it --name flight-sniper -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-09-03
+docker run --rm -it --name flight-sniper -e DATABASE_URL=... flight-sniper --from DFW --to MIA --date 2026-09-03
 
 # Or
 docker compose build

@@ -6,7 +6,6 @@ script blocks. The search results are in ds:1, which google_payload parses.
 import json
 import logging
 import re
-from pathlib import Path
 
 from .google_payload import parse_search_results
 
@@ -22,15 +21,14 @@ _AF_RE = re.compile(
 class FlightParser:
     """Parses a saved Google Flights search page into a dict."""
 
-    def parse_from_file(self, file_path: str) -> dict:
-        html = Path(file_path).read_text(encoding="utf-8")
+    def parse_html(self, html: str) -> dict:
         raw = dict(_AF_RE.findall(html)).get(SEARCH_RESULTS_KEY)
         if raw is None:
-            logger.error(f"No {SEARCH_RESULTS_KEY} results block found in {file_path}")
+            logger.error(f"No {SEARCH_RESULTS_KEY} results block found in the page HTML")
             return {}
         try:
             payload = json.loads(raw)
         except ValueError as e:
-            logger.error(f"Results block in {file_path} is not valid JSON: {e}")
+            logger.error(f"Results block is not valid JSON: {e}")
             return {}
         return parse_search_results(payload)

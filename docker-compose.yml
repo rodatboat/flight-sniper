@@ -2,6 +2,10 @@ version: '3.9'
 
 # This image is meant to be invoked per-command (see README), e.g.:
 #   docker compose run --rm flight-sniper --from DFW --to MIA --date 2026-09-03
+volumes:
+  pgdata:
+  gluetun:
+
 services:
   db:
     image: postgres:16-bookworm
@@ -46,10 +50,15 @@ services:
     build: .
     container_name: flight-sniper
     shm_size: "2gb"
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
       - ./output:/output
     environment:
       PYTHONUNBUFFERED: 1
       # Output directory for flight data (default: /output in container)
       FLIGHT_SNIPER_OUTPUT_DIR: /output
+      # Used by --store postgres; points at the db service inside the compose network
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/flights?sslmode=disable
     restart: unless-stopped

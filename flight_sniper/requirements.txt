@@ -1,3 +1,4 @@
 # Flight Sniper application dependencies.
 # (seleniumbase and beautifulsoup4 come from vendor/seleniumbase/requirements.txt)
 airportsdata
+psycopg[binary]

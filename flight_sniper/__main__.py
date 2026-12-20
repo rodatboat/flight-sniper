@@ -1,15 +1,15 @@
 """Flight Sniper CLI - Build a Google Flights search URL (via go-flights) and scrape it."""
+import os
 import sys
-import json
 import logging
 import argparse
-from pathlib import Path
 
 from datetime import datetime
 
-from .scraper import scrape_flights, grid_path_for
+from .scraper import scrape_flights
 from .parser import FlightParser
 from .date_grid import parse_date_grid
+from .store import save_search
 from .util import validate_iata
 
 logging.basicConfig(
@@ -19,29 +19,19 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def parse_and_save(html_path: str, depart_date: str) -> None:
-    """Parse the scraped HTML file (and its date grid, if scraped) and save the results as JSON next to it."""
-    if not html_path or not Path(html_path).exists():
-        logger.error(f"HTML file not found: {html_path}")
-        return
-
-    logger.info(f"Parsing HTML: {html_path}")
-    results = FlightParser().parse_from_file(html_path)
+def parse_results(search_html: str, grid_html: str | None, depart_date: str) -> dict | None:
+    """Parse the scraped search page (and its date grid, if scraped). Returns None if nothing parsed."""
+    results = FlightParser().parse_html(search_html)
     if not results:
         logger.error("No flight results could be parsed")
-        return
+        return None
 
-    grid_path = Path(grid_path_for(html_path))
-    if grid_path.exists():
-        logger.info(f"Parsing date grid: {grid_path}")
+    if grid_html is not None:
         depart = datetime.strptime(depart_date, "%Y-%m-%d").date()
-        results["date_grid"] = parse_date_grid(grid_path.read_text(encoding="utf-8"), depart)
+        results["date_grid"] = parse_date_grid(grid_html, depart)
         logger.info(f"Date grid: {len(results['date_grid'])} priced date pairs")
-
-    json_path = Path(html_path).with_suffix(".json")
-    json_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     logger.info(f"Parsed {len(results['best_flights'])} best and {len(results['other_flights'])} other flights")
-    logger.info(f"✓ JSON saved: {json_path}")
+    return results
 
 
 def main():
@@ -53,13 +43,13 @@ Examples:
   # One-way search
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03
 
+  # Scrape, parse, and store in Postgres (DATABASE_URL)
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03
+
   # Round-trip search
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08
 
-  # Scrape and parse immediately
-  python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
-
-  # Round trip plus the date grid (prices for nearby departure/return dates) in the JSON
+  # Round trip plus the date grid (prices for nearby departure/return dates) stored with the search
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08 --date-grid
 
   # Only flights departing 6 AM - 8 PM, cheapest tab, sorted by price
@@ -97,10 +87,7 @@ Examples:
                        help='Result order (default: Google\'s order)')
 
     parser.add_argument('--date-grid', action='store_true',
-                       help='Also click "Date grid", save it next to the search HTML, '
-                            'and add its prices to the JSON (implies --parse)')
-    parser.add_argument('--parse', action='store_true',
-                       help='Parse the scraped HTML and save the results as JSON next to it')
+                       help='Also click "Date grid" and store its prices with the search')
 
     args = parser.parse_args()
 
@@ -112,19 +99,26 @@ Examples:
         logger.error("Invalid IATA airport code(s) supplied")
         return 1
 
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        logger.error("DATABASE_URL environment variable is not set")
+        return 1
+
     from_airport = args.from_airport.upper()
     to_airport = args.to_airport.upper()
 
-    logger.info(f"Trip Type: {args.trip or ('round-trip' if args.return_date else 'one-way')}")
+    trip = args.trip or ('round-trip' if args.return_date else 'one-way')
+    return_date = args.return_date if trip == 'round-trip' else None
+    logger.info(f"Trip Type: {trip}")
     logger.info(f"Route: {from_airport} -> {to_airport}")
-    logger.info(f"Date: {args.depart_date}" + (f" (return {args.return_date})" if args.return_date else ""))
+    logger.info(f"Date: {args.depart_date}" + (f" (return {return_date})" if return_date else ""))
 
     try:
-        html_path = scrape_flights(
+        search_html, grid_html, url = scrape_flights(
             from_airport,
             to_airport,
             args.depart_date,
-            return_date=args.return_date,
+            return_date=return_date,
             trip=args.trip,
             adults=args.adults,
             children=args.children,
@@ -144,14 +138,37 @@ Examples:
             date_grid=args.date_grid,
         )
 
-        if html_path:
-            logger.info(f"✓ Successfully scraped: {html_path}")
-
-            if args.parse or args.date_grid:
-                parse_and_save(html_path, args.depart_date)
-        else:
-            logger.error("Failed to scrape flights")
+        results = parse_results(search_html, grid_html, args.depart_date)
+        if results is None:
             return 1
+
+        search = {
+            "trip_type": trip.replace('-', '_'),
+            "origin": from_airport,
+            "destination": to_airport,
+            "depart_date": args.depart_date,
+            "return_date": return_date,
+            "currency": args.currency,
+            "search_url": url,
+            "options": {
+                "adults": args.adults,
+                "children": args.children,
+                "infants_in_seat": args.infants_in_seat,
+                "infants_on_lap": args.infants_on_lap,
+                "cabin_class": args.cabin_class,
+                "lang": args.lang,
+                "max_stops": args.max_stops,
+                "airlines": args.airlines,
+                "depart_from": args.depart_from,
+                "depart_to": args.depart_to,
+                "arrive_from": args.arrive_from,
+                "arrive_to": args.arrive_to,
+                "mode": args.mode,
+                "sort": args.sort,
+            },
+        }
+        search_id = save_search(database_url, search, results)
+        logger.info(f"✓ Stored search {search_id}")
 
     except Exception as e:
         logger.error(f"Error: {e}", exc_info=True)
