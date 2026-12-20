@@ -66,10 +66,12 @@ python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-0
 docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0
 
 # Extract with price grid for one day
-docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --date-grid
+docker compose run -d --rm --name scrape-flights flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --date-grid
+
+docker compose run -d --rm --name scrape-flights flight-sniper --from MIA --to DFW --date 2027-01-29 --sort price --max-stops 0 --date-grid
 
 # Extract with price grid for both ways
-docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --return 2027-01-27 --date-grid
+docker compose run -d --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --return 2027-01-27 --date-grid
 ```
 
 Every run scrapes in memory, parses the results, and saves them to Postgres via `DATABASE_URL` using `flight_sniper/schema.sql` (applied on each save, idempotent). No HTML or JSON files are written. `price_history` is upserted per route and date pair.
