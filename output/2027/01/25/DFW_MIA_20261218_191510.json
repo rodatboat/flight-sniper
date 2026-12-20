@@ -2,7 +2,7 @@
   "best_flights": [],
   "other_flights": [
     {
-      "price": 54,
+      "price": 24,
       "airlines": [
         {
           "code": "F9",
@@ -15,8 +15,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "06:00"
+        "date": "2027-01-25",
+        "time": "06:30"
       },
       "arrival": {
         "airport": {
@@ -24,10 +24,10 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-03",
-        "time": "09:59"
+        "date": "2027-01-25",
+        "time": "10:25"
       },
-      "duration_minutes": 179,
+      "duration_minutes": 175,
       "stops": 0,
       "segments": [
         {
@@ -44,8 +44,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "06:00"
+            "date": "2027-01-25",
+            "time": "06:30"
           },
           "arrival": {
             "airport": {
@@ -53,10 +53,10 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-03",
-            "time": "09:59"
+            "date": "2027-01-25",
+            "time": "10:25"
           },
-          "duration_minutes": 179,
+          "duration_minutes": 175,
           "aircraft": "Airbus A321",
           "seat": {
             "type": "below_average_legroom",
@@ -87,7 +87,7 @@
       }
     },
     {
-      "price": 189,
+      "price": 79,
       "airlines": [
         {
           "code": "AA",
@@ -100,8 +100,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "20:14"
+        "date": "2027-01-25",
+        "time": "05:00"
       },
       "arrival": {
         "airport": {
@@ -109,159 +109,10 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-04",
-        "time": "11:07"
+        "date": "2027-01-25",
+        "time": "08:50"
       },
-      "duration_minutes": 833,
-      "stops": 1,
-      "segments": [
-        {
-          "flight_number": "AA 1007",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "20:14"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MSY",
-              "name": "Louis Armstrong New Orleans International Airport",
-              "city": "New Orleans"
-            },
-            "date": "2027-01-03",
-            "time": "21:44"
-          },
-          "duration_minutes": 90,
-          "aircraft": "Boeing 737",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 98,
-          "contrail_warming_potential": "medium",
-          "is_overnight": false,
-          "is_often_delayed": true,
-          "is_canceled": false
-        },
-        {
-          "flight_number": "AA 1378",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "MSY",
-              "name": "Louis Armstrong New Orleans International Airport",
-              "city": "New Orleans"
-            },
-            "date": "2027-01-04",
-            "time": "08:00"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-04",
-            "time": "11:07"
-          },
-          "duration_minutes": 127,
-          "aircraft": "Boeing 737",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 134,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [
-        {
-          "duration_minutes": 616,
-          "airport": {
-            "code": "MSY",
-            "name": "Louis Armstrong New Orleans International Airport",
-            "city": "New Orleans"
-          },
-          "city": "New Orleans",
-          "is_airport_change": false,
-          "is_long": true,
-          "departure_airport": null
-        }
-      ],
-      "emissions": {
-        "co2_kg": 232,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": 3,
-        "level": "typical"
-      }
-    },
-    {
-      "price": 199,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "05:05"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "08:59"
-      },
-      "duration_minutes": 174,
+      "duration_minutes": 170,
       "stops": 0,
       "segments": [
         {
@@ -278,8 +129,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "05:05"
+            "date": "2027-01-25",
+            "time": "05:00"
           },
           "arrival": {
             "airport": {
@@ -287,508 +138,11 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-03",
-            "time": "08:59"
-          },
-          "duration_minutes": 174,
-          "aircraft": "Airbus A321",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 194,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [],
-      "emissions": {
-        "co2_kg": 194,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -14,
-        "level": "lower"
-      }
-    },
-    {
-      "price": 199,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "06:00"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "09:56"
-      },
-      "duration_minutes": 176,
-      "stops": 0,
-      "segments": [
-        {
-          "flight_number": "AA 2955",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "06:00"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "09:56"
-          },
-          "duration_minutes": 176,
-          "aircraft": "Airbus A321",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 194,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [],
-      "emissions": {
-        "co2_kg": 194,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -14,
-        "level": "lower"
-      }
-    },
-    {
-      "price": 279,
-      "airlines": [
-        {
-          "code": "UA",
-          "name": "United"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "19:39"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-04",
-        "time": "11:07"
-      },
-      "duration_minutes": 868,
-      "stops": 1,
-      "segments": [
-        {
-          "flight_number": "UA 2114",
-          "airline": {
-            "code": "UA",
-            "name": "United"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "19:39"
-          },
-          "arrival": {
-            "airport": {
-              "code": "IAH",
-              "name": "George Bush Intercontinental Airport",
-              "city": "Houston"
-            },
-            "date": "2027-01-03",
-            "time": "21:00"
-          },
-          "duration_minutes": 81,
-          "aircraft": "Airbus A320",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "for_a_fee",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 84,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        },
-        {
-          "flight_number": "UA 604",
-          "airline": {
-            "code": "UA",
-            "name": "United"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "IAH",
-              "name": "George Bush Intercontinental Airport",
-              "city": "Houston"
-            },
-            "date": "2027-01-04",
-            "time": "07:30"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-04",
-            "time": "11:07"
-          },
-          "duration_minutes": 157,
-          "aircraft": "Boeing 737",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "for_a_fee",
-            "power_outlet": "in_seat",
-            "usb_outlet": null,
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 165,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [
-        {
-          "duration_minutes": 630,
-          "airport": {
-            "code": "IAH",
-            "name": "George Bush Intercontinental Airport",
-            "city": "Houston"
-          },
-          "city": "Houston",
-          "is_airport_change": false,
-          "is_long": true,
-          "departure_airport": null
-        }
-      ],
-      "emissions": {
-        "co2_kg": 249,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": 11,
-        "level": "higher"
-      }
-    },
-    {
-      "price": 322,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "07:26"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "11:20"
-      },
-      "duration_minutes": 174,
-      "stops": 0,
-      "segments": [
-        {
-          "flight_number": "AA 1702",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "07:26"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "11:20"
-          },
-          "duration_minutes": 174,
-          "aircraft": "Airbus A321",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 194,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [],
-      "emissions": {
-        "co2_kg": 194,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -14,
-        "level": "lower"
-      }
-    },
-    {
-      "price": 322,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "16:02"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "19:58"
-      },
-      "duration_minutes": 176,
-      "stops": 0,
-      "segments": [
-        {
-          "flight_number": "AA 2333",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "16:02"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "19:58"
-          },
-          "duration_minutes": 176,
-          "aircraft": "Airbus A321",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 194,
-          "contrail_warming_potential": "medium",
-          "is_overnight": false,
-          "is_often_delayed": true,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [],
-      "emissions": {
-        "co2_kg": 194,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -14,
-        "level": "lower"
-      }
-    },
-    {
-      "price": 322,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "19:55"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "23:45"
-      },
-      "duration_minutes": 170,
-      "stops": 0,
-      "segments": [
-        {
-          "flight_number": "AA 1793",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "19:55"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "23:45"
+            "date": "2027-01-25",
+            "time": "08:50"
           },
           "duration_minutes": 170,
-          "aircraft": "Airbus A321neo",
+          "aircraft": "Airbus A321",
           "seat": {
             "type": "average_legroom",
             "legroom": {
@@ -804,23 +158,23 @@
               "stream_media_to_device"
             ]
           },
-          "co2_kg": 146,
-          "contrail_warming_potential": "medium",
+          "co2_kg": 194,
+          "contrail_warming_potential": "low",
           "is_overnight": false,
-          "is_often_delayed": true,
+          "is_often_delayed": false,
           "is_canceled": false
         }
       ],
       "layovers": [],
       "emissions": {
-        "co2_kg": 146,
+        "co2_kg": 194,
         "typical_for_route_co2_kg": 225,
-        "difference_percent": -35,
+        "difference_percent": -14,
         "level": "lower"
       }
     },
     {
-      "price": 322,
+      "price": 79,
       "airlines": [
         {
           "code": "AA",
@@ -833,8 +187,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "21:10"
+        "date": "2027-01-25",
+        "time": "06:01"
       },
       "arrival": {
         "airport": {
@@ -842,14 +196,275 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-04",
-        "time": "00:59"
+        "date": "2027-01-25",
+        "time": "09:54"
+      },
+      "duration_minutes": 173,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 2265",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "06:01"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "09:54"
+          },
+          "duration_minutes": 173,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "low",
+          "is_overnight": false,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 79,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "08:32"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "12:23"
+      },
+      "duration_minutes": 171,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 2179",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "08:32"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "12:23"
+          },
+          "duration_minutes": 171,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "low",
+          "is_overnight": false,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 79,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "09:30"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "13:22"
+      },
+      "duration_minutes": 172,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 305",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "09:30"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "13:22"
+          },
+          "duration_minutes": 172,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "low",
+          "is_overnight": false,
+          "is_often_delayed": true,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 79,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "14:31"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "18:20"
       },
       "duration_minutes": 169,
       "stops": 0,
       "segments": [
         {
-          "flight_number": "AA 1314",
+          "flight_number": "AA 1194",
           "airline": {
             "code": "AA",
             "name": "American"
@@ -862,8 +477,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "21:10"
+            "date": "2027-01-25",
+            "time": "14:31"
           },
           "arrival": {
             "airport": {
@@ -871,8 +486,8 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-04",
-            "time": "00:59"
+            "date": "2027-01-25",
+            "time": "18:20"
           },
           "duration_minutes": 169,
           "aircraft": "Airbus A321",
@@ -894,7 +509,7 @@
           "co2_kg": 194,
           "contrail_warming_potential": "medium",
           "is_overnight": false,
-          "is_often_delayed": true,
+          "is_often_delayed": false,
           "is_canceled": false
         }
       ],
@@ -907,156 +522,7 @@
       }
     },
     {
-      "price": 332,
-      "airlines": [
-        {
-          "code": "UA",
-          "name": "United"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "09:47"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "15:34"
-      },
-      "duration_minutes": 287,
-      "stops": 1,
-      "segments": [
-        {
-          "flight_number": "UA 1586",
-          "airline": {
-            "code": "UA",
-            "name": "United"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "09:47"
-          },
-          "arrival": {
-            "airport": {
-              "code": "IAH",
-              "name": "George Bush Intercontinental Airport",
-              "city": "Houston"
-            },
-            "date": "2027-01-03",
-            "time": "11:05"
-          },
-          "duration_minutes": 78,
-          "aircraft": "Airbus A320",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "for_a_fee",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 84,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        },
-        {
-          "flight_number": "UA 410",
-          "airline": {
-            "code": "UA",
-            "name": "United"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "IAH",
-              "name": "George Bush Intercontinental Airport",
-              "city": "Houston"
-            },
-            "date": "2027-01-03",
-            "time": "12:00"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "15:34"
-          },
-          "duration_minutes": 154,
-          "aircraft": "Boeing 737MAX 9 Passenger",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "for_a_fee",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "on_demand_video"
-            ]
-          },
-          "co2_kg": 138,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": false,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [
-        {
-          "duration_minutes": 55,
-          "airport": {
-            "code": "IAH",
-            "name": "George Bush Intercontinental Airport",
-            "city": "Houston"
-          },
-          "city": "Houston",
-          "is_airport_change": false,
-          "is_long": false,
-          "departure_airport": null
-        }
-      ],
-      "emissions": {
-        "co2_kg": 222,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -1,
-        "level": "typical"
-      }
-    },
-    {
-      "price": 377,
+      "price": 79,
       "airlines": [
         {
           "code": "AA",
@@ -1069,8 +535,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "09:30"
+        "date": "2027-01-25",
+        "time": "15:50"
       },
       "arrival": {
         "airport": {
@@ -1078,14 +544,14 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-03",
-        "time": "13:25"
+        "date": "2027-01-25",
+        "time": "19:39"
       },
-      "duration_minutes": 175,
+      "duration_minutes": 169,
       "stops": 0,
       "segments": [
         {
-          "flight_number": "AA 305",
+          "flight_number": "AA 3133",
           "airline": {
             "code": "AA",
             "name": "American"
@@ -1098,8 +564,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "09:30"
+            "date": "2027-01-25",
+            "time": "15:50"
           },
           "arrival": {
             "airport": {
@@ -1107,97 +573,10 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-03",
-            "time": "13:25"
+            "date": "2027-01-25",
+            "time": "19:39"
           },
-          "duration_minutes": 175,
-          "aircraft": "Airbus A321",
-          "seat": {
-            "type": "average_legroom",
-            "legroom": {
-              "value": 30,
-              "unit": "in"
-            }
-          },
-          "amenities": {
-            "wifi": "free",
-            "power_outlet": "in_seat",
-            "usb_outlet": "in_seat",
-            "entertainment": [
-              "stream_media_to_device"
-            ]
-          },
-          "co2_kg": 194,
-          "contrail_warming_potential": "low",
-          "is_overnight": false,
-          "is_often_delayed": true,
-          "is_canceled": false
-        }
-      ],
-      "layovers": [],
-      "emissions": {
-        "co2_kg": 194,
-        "typical_for_route_co2_kg": 225,
-        "difference_percent": -14,
-        "level": "lower"
-      }
-    },
-    {
-      "price": 377,
-      "airlines": [
-        {
-          "code": "AA",
-          "name": "American"
-        }
-      ],
-      "departure": {
-        "airport": {
-          "code": "DFW",
-          "name": "Dallas Fort Worth International Airport",
-          "city": "Dallas"
-        },
-        "date": "2027-01-03",
-        "time": "14:25"
-      },
-      "arrival": {
-        "airport": {
-          "code": "MIA",
-          "name": "Miami International Airport",
-          "city": "Miami"
-        },
-        "date": "2027-01-03",
-        "time": "18:18"
-      },
-      "duration_minutes": 173,
-      "stops": 0,
-      "segments": [
-        {
-          "flight_number": "AA 2257",
-          "airline": {
-            "code": "AA",
-            "name": "American"
-          },
-          "operated_by": null,
-          "transport": "flight",
-          "departure": {
-            "airport": {
-              "code": "DFW",
-              "name": "Dallas Fort Worth International Airport",
-              "city": "Dallas"
-            },
-            "date": "2027-01-03",
-            "time": "14:25"
-          },
-          "arrival": {
-            "airport": {
-              "code": "MIA",
-              "name": "Miami International Airport",
-              "city": "Miami"
-            },
-            "date": "2027-01-03",
-            "time": "18:18"
-          },
-          "duration_minutes": 173,
+          "duration_minutes": 169,
           "aircraft": "Airbus A321",
           "seat": {
             "type": "average_legroom",
@@ -1230,7 +609,7 @@
       }
     },
     {
-      "price": 377,
+      "price": 79,
       "airlines": [
         {
           "code": "AA",
@@ -1243,8 +622,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "18:42"
+        "date": "2027-01-25",
+        "time": "18:00"
       },
       "arrival": {
         "airport": {
@@ -1252,14 +631,14 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-03",
-        "time": "22:30"
+        "date": "2027-01-25",
+        "time": "21:49"
       },
-      "duration_minutes": 168,
+      "duration_minutes": 169,
       "stops": 0,
       "segments": [
         {
-          "flight_number": "AA 1943",
+          "flight_number": "AA 1782",
           "airline": {
             "code": "AA",
             "name": "American"
@@ -1272,8 +651,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "18:42"
+            "date": "2027-01-25",
+            "time": "18:00"
           },
           "arrival": {
             "airport": {
@@ -1281,10 +660,10 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-03",
-            "time": "22:30"
+            "date": "2027-01-25",
+            "time": "21:49"
           },
-          "duration_minutes": 168,
+          "duration_minutes": 169,
           "aircraft": "Airbus A321neo",
           "seat": {
             "type": "average_legroom",
@@ -1317,7 +696,7 @@
       }
     },
     {
-      "price": 653,
+      "price": 79,
       "airlines": [
         {
           "code": "AA",
@@ -1330,8 +709,8 @@
           "name": "Dallas Fort Worth International Airport",
           "city": "Dallas"
         },
-        "date": "2027-01-03",
-        "time": "12:49"
+        "date": "2027-01-25",
+        "time": "19:08"
       },
       "arrival": {
         "airport": {
@@ -1339,14 +718,14 @@
           "name": "Miami International Airport",
           "city": "Miami"
         },
-        "date": "2027-01-03",
-        "time": "16:42"
+        "date": "2027-01-25",
+        "time": "22:57"
       },
-      "duration_minutes": 173,
+      "duration_minutes": 169,
       "stops": 0,
       "segments": [
         {
-          "flight_number": "AA 941",
+          "flight_number": "AA 2227",
           "airline": {
             "code": "AA",
             "name": "American"
@@ -1359,8 +738,8 @@
               "name": "Dallas Fort Worth International Airport",
               "city": "Dallas"
             },
-            "date": "2027-01-03",
-            "time": "12:49"
+            "date": "2027-01-25",
+            "time": "19:08"
           },
           "arrival": {
             "airport": {
@@ -1368,8 +747,269 @@
               "name": "Miami International Airport",
               "city": "Miami"
             },
-            "date": "2027-01-03",
-            "time": "16:42"
+            "date": "2027-01-25",
+            "time": "22:57"
+          },
+          "duration_minutes": 169,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "medium",
+          "is_overnight": false,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 79,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "20:07"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "23:56"
+      },
+      "duration_minutes": 169,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 2848",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "20:07"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "23:56"
+          },
+          "duration_minutes": 169,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "medium",
+          "is_overnight": false,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 79,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "21:00"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-26",
+        "time": "00:49"
+      },
+      "duration_minutes": 169,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 1314",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "21:00"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-26",
+            "time": "00:49"
+          },
+          "duration_minutes": 169,
+          "aircraft": "Airbus A321neo",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 146,
+          "contrail_warming_potential": "medium",
+          "is_overnight": false,
+          "is_often_delayed": true,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 146,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -35,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 199,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "07:15"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "11:08"
+      },
+      "duration_minutes": 173,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 1702",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "07:15"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "11:08"
           },
           "duration_minutes": 173,
           "aircraft": "Airbus A321",
@@ -1391,7 +1031,181 @@
           "co2_kg": 194,
           "contrail_warming_potential": "low",
           "is_overnight": false,
-          "is_often_delayed": true,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 194,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -14,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 199,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "10:39"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "14:31"
+      },
+      "duration_minutes": 172,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 3208",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "10:39"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "14:31"
+          },
+          "duration_minutes": 172,
+          "aircraft": "Airbus A321neo",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 146,
+          "contrail_warming_potential": "low",
+          "is_overnight": false,
+          "is_often_delayed": false,
+          "is_canceled": false
+        }
+      ],
+      "layovers": [],
+      "emissions": {
+        "co2_kg": 146,
+        "typical_for_route_co2_kg": 225,
+        "difference_percent": -35,
+        "level": "lower"
+      }
+    },
+    {
+      "price": 199,
+      "airlines": [
+        {
+          "code": "AA",
+          "name": "American"
+        }
+      ],
+      "departure": {
+        "airport": {
+          "code": "DFW",
+          "name": "Dallas Fort Worth International Airport",
+          "city": "Dallas"
+        },
+        "date": "2027-01-25",
+        "time": "12:59"
+      },
+      "arrival": {
+        "airport": {
+          "code": "MIA",
+          "name": "Miami International Airport",
+          "city": "Miami"
+        },
+        "date": "2027-01-25",
+        "time": "16:50"
+      },
+      "duration_minutes": 171,
+      "stops": 0,
+      "segments": [
+        {
+          "flight_number": "AA 1295",
+          "airline": {
+            "code": "AA",
+            "name": "American"
+          },
+          "operated_by": null,
+          "transport": "flight",
+          "departure": {
+            "airport": {
+              "code": "DFW",
+              "name": "Dallas Fort Worth International Airport",
+              "city": "Dallas"
+            },
+            "date": "2027-01-25",
+            "time": "12:59"
+          },
+          "arrival": {
+            "airport": {
+              "code": "MIA",
+              "name": "Miami International Airport",
+              "city": "Miami"
+            },
+            "date": "2027-01-25",
+            "time": "16:50"
+          },
+          "duration_minutes": 171,
+          "aircraft": "Airbus A321",
+          "seat": {
+            "type": "average_legroom",
+            "legroom": {
+              "value": 30,
+              "unit": "in"
+            }
+          },
+          "amenities": {
+            "wifi": "free",
+            "power_outlet": "in_seat",
+            "usb_outlet": "in_seat",
+            "entertainment": [
+              "stream_media_to_device"
+            ]
+          },
+          "co2_kg": 194,
+          "contrail_warming_potential": "medium",
+          "is_overnight": false,
+          "is_often_delayed": false,
           "is_canceled": false
         }
       ],
@@ -1405,258 +1219,258 @@
     }
   ],
   "price_insights": {
-    "lowest_price": 54,
-    "price_level": "typical",
+    "lowest_price": 24,
+    "price_level": "low",
     "typical_price": 52,
     "typical_price_range": {
       "low": 30,
-      "high": 115
+      "high": 295
     },
-    "difference_from_typical": 2,
+    "difference_from_typical": -28,
     "price_history": [
       {
         "date": "2026-10-19",
-        "price": 109
+        "price": 74
       },
       {
         "date": "2026-10-20",
-        "price": 105
+        "price": 74
       },
       {
         "date": "2026-10-21",
-        "price": 105
+        "price": 74
       },
       {
         "date": "2026-10-22",
-        "price": 83
+        "price": 74
       },
       {
         "date": "2026-10-23",
-        "price": 83
+        "price": 47
       },
       {
         "date": "2026-10-24",
-        "price": 104
+        "price": 47
       },
       {
         "date": "2026-10-25",
-        "price": 104
+        "price": 63
       },
       {
         "date": "2026-10-26",
-        "price": 104
+        "price": 63
       },
       {
         "date": "2026-10-27",
-        "price": 104
+        "price": 63
       },
       {
         "date": "2026-10-28",
-        "price": 92
+        "price": 63
       },
       {
         "date": "2026-10-29",
-        "price": 92
+        "price": 63
       },
       {
         "date": "2026-10-30",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-10-31",
-        "price": 86
+        "price": 24
       },
       {
         "date": "2026-11-01",
-        "price": 86
+        "price": 24
       },
       {
         "date": "2026-11-02",
-        "price": 86
+        "price": 24
       },
       {
         "date": "2026-11-03",
-        "price": 86
+        "price": 24
       },
       {
         "date": "2026-11-04",
-        "price": 114
+        "price": 24
       },
       {
         "date": "2026-11-05",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-06",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-07",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-08",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-09",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-10",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-11",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-11-12",
-        "price": 114
+        "price": 24
       },
       {
         "date": "2026-11-13",
-        "price": 114
+        "price": 24
       },
       {
         "date": "2026-11-14",
-        "price": 139
+        "price": 29
       },
       {
         "date": "2026-11-15",
-        "price": 139
+        "price": 44
       },
       {
         "date": "2026-11-16",
-        "price": 109
+        "price": 48
       },
       {
         "date": "2026-11-17",
-        "price": 109
+        "price": 34
       },
       {
         "date": "2026-11-18",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-11-19",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-11-20",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-21",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-22",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-23",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-24",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-25",
-        "price": 63
+        "price": 33
       },
       {
         "date": "2026-11-26",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-11-27",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-11-28",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-11-29",
-        "price": 109
+        "price": 33
       },
       {
         "date": "2026-11-30",
-        "price": 109
+        "price": 24
       },
       {
         "date": "2026-12-01",
-        "price": 129
+        "price": 24
       },
       {
         "date": "2026-12-02",
-        "price": 139
+        "price": 24
       },
       {
         "date": "2026-12-03",
-        "price": 158
+        "price": 24
       },
       {
         "date": "2026-12-04",
-        "price": 158
+        "price": 24
       },
       {
         "date": "2026-12-05",
-        "price": 139
+        "price": 33
       },
       {
         "date": "2026-12-06",
-        "price": 139
+        "price": 33
       },
       {
         "date": "2026-12-07",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-12-08",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-12-09",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-12-10",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-12-11",
-        "price": 118
+        "price": 33
       },
       {
         "date": "2026-12-12",
-        "price": 118
+        "price": 33
       },
       {
         "date": "2026-12-13",
-        "price": 118
+        "price": 33
       },
       {
         "date": "2026-12-14",
-        "price": 86
+        "price": 33
       },
       {
         "date": "2026-12-15",
-        "price": 86
+        "price": 24
       },
       {
         "date": "2026-12-16",
-        "price": 54
+        "price": 24
       },
       {
         "date": "2026-12-17",
-        "price": 54
+        "price": 24
       },
       {
         "date": "2026-12-18",
-        "price": 54
+        "price": 24
       }
     ]
   },
@@ -1701,6 +1515,26 @@
         "longitude": -97.7430608
       }
     },
+    "BHM": {
+      "code": "BHM",
+      "name": "Birmingham-Shuttlesworth International Airport",
+      "city": "Birmingham",
+      "country_code": "US",
+      "coordinates": {
+        "latitude": 33.5638889,
+        "longitude": -86.752222
+      }
+    },
+    "/m/0lphb": {
+      "code": "/m/0lphb",
+      "name": "Birmingham",
+      "city": "Birmingham",
+      "country_code": "US",
+      "coordinates": {
+        "latitude": 33.5185892,
+        "longitude": -86.8103567
+      }
+    },
     "BNA": {
       "code": "BNA",
       "name": "Nashville International Airport",
@@ -1719,26 +1553,6 @@
       "coordinates": {
         "latitude": 36.1626638,
         "longitude": -86.7816016
-      }
-    },
-    "BWI": {
-      "code": "BWI",
-      "name": "Baltimore/Washington International Thurgood Marshall Airport",
-      "city": "Baltimore",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 39.1752778,
-        "longitude": -76.668333
-      }
-    },
-    "/m/094jv": {
-      "code": "/m/094jv",
-      "name": "Baltimore",
-      "city": "Baltimore",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 39.2905023,
-        "longitude": -76.6104072
       }
     },
     "CHI": {
@@ -1779,26 +1593,6 @@
       "coordinates": {
         "latitude": 32.7833163,
         "longitude": -79.9319664
-      }
-    },
-    "CLE": {
-      "code": "CLE",
-      "name": "Cleveland Hopkins International Airport",
-      "city": "Cleveland",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 41.4094444,
-        "longitude": -81.854722
-      }
-    },
-    "/m/01sn3": {
-      "code": "/m/01sn3",
-      "name": "Cleveland",
-      "city": "Cleveland",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 41.49932,
-        "longitude": -81.6943605
       }
     },
     "CLT": {
@@ -1921,24 +1715,44 @@
         "longitude": -83.0424533
       }
     },
-    "GNV": {
-      "code": "GNV",
-      "name": "Gainesville Regional Airport",
-      "city": "Gainesville",
+    "EWR": {
+      "code": "EWR",
+      "name": "Newark Liberty International Airport",
+      "city": "Newark",
       "country_code": "US",
       "coordinates": {
-        "latitude": 29.69,
-        "longitude": -82.271667
+        "latitude": 40.6925,
+        "longitude": -74.168611
       }
     },
-    "/m/0rh7t": {
-      "code": "/m/0rh7t",
-      "name": "Gainesville",
-      "city": "Gainesville",
+    "/m/0hptm": {
+      "code": "/m/0hptm",
+      "name": "Newark",
+      "city": "Newark",
       "country_code": "US",
       "coordinates": {
-        "latitude": 29.6519563,
-        "longitude": -82.324998
+        "latitude": 40.7315293,
+        "longitude": -74.1744671
+      }
+    },
+    "GLH": {
+      "code": "GLH",
+      "name": "Mid Delta Regional Airport - KGLH",
+      "city": "Greenville",
+      "country_code": "US",
+      "coordinates": {
+        "latitude": 33.4827778,
+        "longitude": -90.985556
+      }
+    },
+    "/m/0ws0h": {
+      "code": "/m/0ws0h",
+      "name": "Greenville",
+      "city": "Greenville",
+      "country_code": "US",
+      "coordinates": {
+        "latitude": 33.399661,
+        "longitude": -91.0377029
       }
     },
     "HOU": {
@@ -2021,44 +1835,24 @@
         "longitude": -74.0059728
       }
     },
-    "LAS": {
-      "code": "LAS",
-      "name": "Harry Reid International Airport",
-      "city": "Las Vegas",
+    "LAX": {
+      "code": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
       "country_code": "US",
       "coordinates": {
-        "latitude": 36.08,
-        "longitude": -115.15222
+        "latitude": 33.9425,
+        "longitude": -118.40806
       }
     },
-    "/m/0cv3w": {
-      "code": "/m/0cv3w",
-      "name": "Las Vegas",
-      "city": "Las Vegas",
+    "/m/030qb3t": {
+      "code": "/m/030qb3t",
+      "name": "Los Angeles",
+      "city": "Los Angeles",
       "country_code": "US",
       "coordinates": {
-        "latitude": 36.171563,
-        "longitude": -115.1391009
-      }
-    },
-    "MCI": {
-      "code": "MCI",
-      "name": "Kansas City International Airport",
-      "city": "Kansas City",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 39.2975,
-        "longitude": -94.713889
-      }
-    },
-    "/m/04f_d": {
-      "code": "/m/04f_d",
-      "name": "Kansas City",
-      "city": "Kansas City",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 39.0997265,
-        "longitude": -94.5785667
+        "latitude": 34.0549076,
+        "longitude": -118.242643
       }
     },
     "MCO": {
@@ -2081,26 +1875,6 @@
         "longitude": -81.3789269
       }
     },
-    "MEM": {
-      "code": "MEM",
-      "name": "Frederick W. Smith International Airport",
-      "city": "Memphis",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 35.0425,
-        "longitude": -89.978333
-      }
-    },
-    "/m/0c_m3": {
-      "code": "/m/0c_m3",
-      "name": "Memphis",
-      "city": "Memphis",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 35.1485812,
-        "longitude": -90.0518955
-      }
-    },
     "MIA": {
       "code": "MIA",
       "name": "Miami International Airport",
@@ -2119,26 +1893,6 @@
       "coordinates": {
         "latitude": 25.7616798,
         "longitude": -80.1917902
-      }
-    },
-    "MSP": {
-      "code": "MSP",
-      "name": "Minneapolis-Saint Paul International Airport",
-      "city": "Minneapolis",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 44.8819444,
-        "longitude": -93.221667
-      }
-    },
-    "/m/0fpzwf": {
-      "code": "/m/0fpzwf",
-      "name": "Minneapolis",
-      "city": "Minneapolis",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 44.977753,
-        "longitude": -93.2650108
       }
     },
     "MSY": {
@@ -2231,66 +1985,6 @@
         "longitude": -75.1652215
       }
     },
-    "PHX": {
-      "code": "PHX",
-      "name": "Phoenix Sky Harbor International Airport",
-      "city": "Phoenix",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 33.4341667,
-        "longitude": -112.01167
-      }
-    },
-    "/m/0d35y": {
-      "code": "/m/0d35y",
-      "name": "Phoenix",
-      "city": "Phoenix",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 33.4482948,
-        "longitude": -112.0725488
-      }
-    },
-    "PIT": {
-      "code": "PIT",
-      "name": "Pittsburgh International Airport",
-      "city": "Pittsburgh",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 40.4913889,
-        "longitude": -80.232778
-      }
-    },
-    "/m/068p2": {
-      "code": "/m/068p2",
-      "name": "Pittsburgh",
-      "city": "Pittsburgh",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 40.4386612,
-        "longitude": -79.9972352
-      }
-    },
-    "PNS": {
-      "code": "PNS",
-      "name": "Pensacola International Airport",
-      "city": "Pensacola",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 30.4733333,
-        "longitude": -87.186667
-      }
-    },
-    "/m/0rkkv": {
-      "code": "/m/0rkkv",
-      "name": "Pensacola",
-      "city": "Pensacola",
-      "country_code": "US",
-      "coordinates": {
-        "latitude": 30.4076647,
-        "longitude": -87.2189746
-      }
-    },
     "RDU": {
       "code": "RDU",
       "name": "Raleigh-Durham International Airport",
@@ -2331,44 +2025,24 @@
         "longitude": -117.1610838
       }
     },
-    "SEA": {
-      "code": "SEA",
-      "name": "Seattle-Tacoma International Airport",
-      "city": "Seattle",
+    "SAV": {
+      "code": "SAV",
+      "name": "Savannah/Hilton Head International Airport",
+      "city": "Savannah",
       "country_code": "US",
       "coordinates": {
-        "latitude": 47.45,
-        "longitude": -122.31167
+        "latitude": 32.1275,
+        "longitude": -81.202222
       }
     },
-    "/m/0d9jr": {
-      "code": "/m/0d9jr",
-      "name": "Seattle",
-      "city": "Seattle",
+    "/m/0lhn5": {
+      "code": "/m/0lhn5",
+      "name": "Savannah",
+      "city": "Savannah",
       "country_code": "US",
       "coordinates": {
-        "latitude": 47.6061389,
-        "longitude": -122.3328481
-      }
-    },
-    "SJU": {
-      "code": "SJU",
-      "name": "Luis Munoz Marin International Airport",
-      "city": "San Juan",
-      "country_code": "PR",
-      "coordinates": {
-        "latitude": 18.4391667,
-        "longitude": -66.001944
-      }
-    },
-    "/m/0fw4v": {
-      "code": "/m/0fw4v",
-      "name": "San Juan",
-      "city": "San Juan",
-      "country_code": "PR",
-      "coordinates": {
-        "latitude": 18.4153108,
-        "longitude": -66.0593509
+        "latitude": 32.0808989,
+        "longitude": -81.091203
       }
     },
     "STL": {
@@ -2421,5 +2095,55 @@
         "longitude": -77.0368707
       }
     }
-  }
+  },
+  "date_grid": [
+    {
+      "departure_date": "2027-01-22",
+      "price": 33,
+      "price_level": null,
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-23",
+      "price": 19,
+      "price_level": "cheapest",
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-24",
+      "price": 29,
+      "price_level": null,
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-25",
+      "price": 24,
+      "price_level": "low",
+      "selected": true
+    },
+    {
+      "departure_date": "2027-01-26",
+      "price": 19,
+      "price_level": "cheapest",
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-27",
+      "price": 19,
+      "price_level": "cheapest",
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-28",
+      "price": 44,
+      "price_level": null,
+      "selected": false
+    },
+    {
+      "departure_date": "2027-01-29",
+      "price": 44,
+      "price_level": null,
+      "selected": false
+    }
+  ]
 }

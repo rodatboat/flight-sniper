@@ -56,10 +56,21 @@ python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-0
 # Scrape and parse immediately; --parse saves the results as JSON next to the HTML file
 python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
 
+# Price grid: clicks "Date grid", saves <name>_date_grid.html, and adds the priced dates to the
+# JSON as "date_grid" (departure/return pairs for round trips, departure dates for one-way; implies --parse)
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --date-grid
+python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08 --date-grid
+
 # Run in the container (the image's entrypoint is the CLI, so pass only the flags)
 docker run --rm -it -e FLIGHT_SNIPER_OUTPUT_DIR=/output -v ${PWD}/output:/output flight-sniper --from DFW --to MIA --date 2026-12-30 --parse
 # Or w/ docker compose
-docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --parse --sort price
+docker compose run --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --parse 
+
+# Extract with price grid for one day
+docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --date-grid
+
+# Extract with price grid for both ways
+docker compose run --build --rm flight-sniper --from DFW --to MIA --date 2027-01-25 --sort price --max-stops 0 --return 2027-01-27 --date-grid
 ```
 
 ## Build and Run

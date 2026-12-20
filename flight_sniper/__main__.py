@@ -5,8 +5,11 @@ import logging
 import argparse
 from pathlib import Path
 
-from .scraper import scrape_flights
+from datetime import datetime
+
+from .scraper import scrape_flights, grid_path_for
 from .parser import FlightParser
+from .date_grid import parse_date_grid
 from .util import validate_iata
 
 logging.basicConfig(
@@ -16,8 +19,8 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def parse_and_save(html_path: str) -> None:
-    """Parse the scraped HTML file and save the results as JSON next to it."""
+def parse_and_save(html_path: str, depart_date: str) -> None:
+    """Parse the scraped HTML file (and its date grid, if scraped) and save the results as JSON next to it."""
     if not html_path or not Path(html_path).exists():
         logger.error(f"HTML file not found: {html_path}")
         return
@@ -27,6 +30,13 @@ def parse_and_save(html_path: str) -> None:
     if not results:
         logger.error("No flight results could be parsed")
         return
+
+    grid_path = Path(grid_path_for(html_path))
+    if grid_path.exists():
+        logger.info(f"Parsing date grid: {grid_path}")
+        depart = datetime.strptime(depart_date, "%Y-%m-%d").date()
+        results["date_grid"] = parse_date_grid(grid_path.read_text(encoding="utf-8"), depart)
+        logger.info(f"Date grid: {len(results['date_grid'])} priced date pairs")
 
     json_path = Path(html_path).with_suffix(".json")
     json_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -48,6 +58,9 @@ Examples:
 
   # Scrape and parse immediately
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --parse
+
+  # Round trip plus the date grid (prices for nearby departure/return dates) in the JSON
+  python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --return 2026-09-08 --date-grid
 
   # Only flights departing 6 AM - 8 PM, cheapest tab, sorted by price
   python -m flight_sniper --from DFW --to MIA --date 2026-09-03 --depart-from 6 --depart-to 20 --mode cheapest --sort price
@@ -83,8 +96,11 @@ Examples:
     parser.add_argument('--sort', choices=['top-flights', 'price', 'departure', 'arrival', 'duration', 'emissions'],
                        help='Result order (default: Google\'s order)')
 
+    parser.add_argument('--date-grid', action='store_true',
+                       help='Also click "Date grid", save it next to the search HTML, '
+                            'and add its prices to the JSON (implies --parse)')
     parser.add_argument('--parse', action='store_true',
-                       help='Parse and display results after scraping')
+                       help='Parse the scraped HTML and save the results as JSON next to it')
 
     args = parser.parse_args()
 
@@ -125,13 +141,14 @@ Examples:
             arrive_to=args.arrive_to,
             mode=args.mode,
             sort=args.sort,
+            date_grid=args.date_grid,
         )
 
         if html_path:
             logger.info(f"✓ Successfully scraped: {html_path}")
 
-            if args.parse:
-                parse_and_save(html_path)
+            if args.parse or args.date_grid:
+                parse_and_save(html_path, args.depart_date)
         else:
             logger.error("Failed to scrape flights")
             return 1
